@@ -8,6 +8,12 @@ A full-stack web app for splitting shared expenses in IIT-R hostel life—a clea
 - **Backend:** Node.js, Express
 - **Database:** MySQL 8+
 
+## Project Progress
+- **Week 1 — Web & Database Basics:** Completed
+- **Week 2 — Expense Tracking (Core MVP):** Completed
+- **Week 3 — Settle-Up Plan & UI:** In Progress
+- **Week 4 — Testing, Stretch & Demo:** Not Started Yet
+
 ## 4-Week Roadmap (Learn + Build)
 - **Week 1 — Web & Database Basics:** Learn the stack, design the 4 core tables (`users`, `groups`, `expenses`, `splits`), and build basic login/signup + creating a group saved to the database.
 - **Week 2 — Expense Tracking (Core MVP):** Build the "Add Expense" form supporting Equal, Exact, and Percentage splits (storing amounts in integer paise to avoid rounding errors), plus group expense history and edit/delete.
