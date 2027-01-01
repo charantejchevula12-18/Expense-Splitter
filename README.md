@@ -31,130 +31,205 @@ A full-stack web app for splitting shared expenses in IIT-R hostel life—a clea
 - Working Settle-Up flow that minimizes payments and records settlements
 - Clean GitHub repository with `README.md`, short project notes (tools used, what broke, what you learned), and a 2-minute demo video
 
-## Development Plan
+# Expense Splitter
 
-### Project Understanding
+A full-stack web application designed to simplify the management of shared expenses among friends, hostel roommates, and groups travelling together.
 
-The Expense Splitter is a full-stack web application designed to simplify the management of shared expenses among friends, hostel roommates, and groups travelling together.
+The application allows users to create groups, add expenses, divide costs using different splitting methods, track individual balances, and settle outstanding debts with fewer transactions.
 
-The application will allow users to create groups, add expenses, divide costs using different splitting methods, track individual balances, and settle outstanding debts with the minimum possible number of transactions.
+## Development Status
 
-### Proposed Tech Stack
+| Development Phase | Status |
+|---|---|
+| Week 1 – Authentication, Database & Group Management | Completed |
+| Week 2 – Expense Tracking & Splitting | Completed |
+| Week 3 – Balance Calculation & Settle-Up System | In Progress |
+| Week 4 – Testing, Deployment & Documentation | Planned |
+
+## Proposed Tech Stack
 
 - **Frontend:** React.js (JavaScript)
 - **Backend:** Node.js and Express.js
 - **Database:** MySQL
 - **Version Control:** Git and GitHub
 
-The technology stack may be adjusted if required during development.
+## Project Structure
 
-### Proposed Implementation Approach
-
-The application will be developed incrementally, focusing on core functionality before adding optional features.
-
-The main components will include:
-
-1. **User Authentication:** Registration and login functionality for users.
-2. **Group Management:** Creating groups and managing group members.
-3. **Expense Management:** Adding, editing, deleting, and viewing group expenses.
-4. **Expense Splitting:** Supporting equal, exact-amount, and percentage-based expense splitting.
-5. **Balance Calculation:** Maintaining individual balances based on expenses paid and amounts owed.
-6. **Settle-Up System:** Implementing an algorithm to minimize the number of transactions required to settle group debts.
-
-All monetary values will be stored in integer paise to avoid floating-point rounding errors.
-
-### 4-Week Development Roadmap
-
-**Week 1 – Web and Database Basics**
-- Set up the frontend, backend, and database environment.
-- Design the core database tables: `users`, `groups`, `expenses`, and `splits`.
-- Implement basic user registration and login.
-- Develop group creation and member management functionality.
-
-**Week 2 – Expense Tracking (Core MVP)**
-- Implement the Add Expense functionality.
-- Support equal, exact-amount, and percentage-based splits.
-- Store expense details and individual shares in the database.
-- Develop group expense history.
-- Implement expense editing and deletion.
-
-**Week 3 – Settle-Up Algorithm and UI**
-- Implement the balance calculation system.
-- Develop a greedy Settle-Up algorithm to minimize the number of transactions.
-- Add a Record Settlement feature to track completed payments.
-- Build a clean, responsive, and mobile-friendly user interface.
-
-**Week 4 – Testing, Deployment, and Documentation**
-- Test the application with real-world hostel and group expense scenarios.
-- Handle edge cases involving rounding, unequal splits, and settlements.
-- Fix bugs and improve application performance.
-- Deploy the application.
-- Update project documentation and prepare a short demonstration.
-
----
-
-## Implemented Features (Weeks 1 & 2)
-
-### Project Structure
 ```text
 Expense-Splitter/
-├── frontend/          # React client (Auth, Dashboard, Group Management, Expense Tracking)
+├── frontend/
 │   └── src/
-│       ├── components/  # Navbar, ProtectedRoute, ExpenseForm, ExpenseList
-│       ├── pages/       # LoginPage, RegisterPage, DashboardPage, GroupDetailPage
-│       ├── context/     # AuthContext
-│       ├── services/    # api.js
-│       └── utils/       # money.js
-├── backend/           # Express REST API (MVC + JWT Auth + MySQL pool)
-│   ├── config/          # db.js
-│   ├── controllers/     # authController.js, groupController.js, expenseController.js
-│   ├── middleware/      # authMiddleware.js, errorHandler.js
-│   ├── models/          # userModel.js, groupModel.js, expenseModel.js
-│   ├── routes/          # authRoutes.js, groupRoutes.js, expenseRoutes.js
-│   ├── utils/           # splitCalculator.js (paise & BigInt split calculations)
-│   └── tests/           # week1.test.js, week2.test.js
+│       ├── components/
+│       ├── pages/
+│       ├── context/
+│       ├── services/
+│       └── utils/
+├── backend/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── utils/
+│   └── tests/
 ├── database/
-│   └── schema.sql     # Core MySQL schema (users, expense_groups, group_members, expenses, expense_splits, settlements)
+│   └── schema.sql
 └── README.md
 ```
 
-### Week 1 — Auth, Schema & Group Management
-- **Database Schema (`database/schema.sql`)**: Core tables with foreign keys, indexes, and integer `BIGINT` paise columns (`expense_groups` avoids MySQL 8+'s reserved `GROUPS` keyword).
-- **Authentication**: `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me` (`bcryptjs` + JWT).
-- **Groups & Members**: `POST /api/groups`, `GET /api/groups`, `GET /api/groups/:id`, `POST /api/groups/:id/members`, `DELETE /api/groups/:id/members/:userId`.
+# Implemented Features
 
-### Week 2 — Expense Tracking & Splitting
-- **Expense Creation & Splitting (`POST /api/groups/:id/expenses`)**:
-  - Supports **Equal**, **Exact-Amount**, and **Percentage** splits (`EQUAL`, `EXACT`, `PERCENTAGE`).
-  - Rejects amounts/percentages with >2 decimal places, validates strict calendar dates (including leap years), and verifies group membership.
-  - Stores all monetary amounts in integer paise and percentages in basis points (`100.00% = 10000`), using `BigInt` precision and Largest Remainder rounding so splits always sum to the exact total.
-- **Group Expense History (`GET /api/groups/:id/expenses`)**: Chronological history with payer details, split type, and per-member share breakdowns.
-- **Expense Retrieval, Editing & Deletion**: `GET /api/expenses/:id`, `PUT /api/expenses/:id`, and `DELETE /api/expenses/:id`.
+## Week 1 – Authentication, Database & Group Management
+
+**Status: Completed**
+
+### 1. Database Design
+- Designed the core MySQL database schema.
+- Created tables for users, expense groups, group members, expenses, expense splits, and settlements.
+- Added foreign key constraints and indexes.
+- Used BIGINT columns for monetary values to support integer paise storage.
+
+### 2. User Authentication
+- Implemented user registration and login.
+- Integrated password hashing using bcryptjs.
+- Implemented JWT-based authentication.
+- Added an endpoint to retrieve the currently authenticated user.
+
+### 3. Group Management
+- Implemented group creation.
+- Added functionality to view groups.
+- Implemented group details retrieval.
+- Added functionality to add and remove group members.
+- Implemented group membership checks.
+
+### API Endpoints
+
+| Method | Endpoint | Functionality |
+|---|---|---|
+| POST | `/api/auth/register` | Register a user |
+| POST | `/api/auth/login` | Login |
+| GET | `/api/auth/me` | Get authenticated user |
+| POST | `/api/groups` | Create a group |
+| GET | `/api/groups` | View groups |
+| GET | `/api/groups/:id` | Get group details |
+| POST | `/api/groups/:id/members` | Add group member |
+| DELETE | `/api/groups/:id/members/:userId` | Remove group member |
 
 ---
 
-## Setup & Running Locally
+## Week 2 – Expense Tracking & Splitting
 
-### 1. Database Setup
+**Status: Completed**
+
+### 1. Expense Management
+- Implemented expense creation.
+- Added functionality to retrieve individual expenses.
+- Implemented editing and deletion of expenses.
+- Developed group expense history.
+- Displayed payer information, expense dates, split types, and individual shares.
+
+### 2. Expense Splitting Methods
+
+Implemented three splitting methods:
+
+- **Equal Split:** Divides the expense equally among selected members.
+- **Exact Amount Split:** Allows users to specify the exact amount owed by each member.
+- **Percentage Split:** Divides expenses according to specified percentages.
+
+### 3. Monetary Precision & Validation
+- Stored all monetary values in integer paise to avoid floating-point errors.
+- Stored percentages using basis points (100.00% = 10000).
+- Used BigInt for precise monetary calculations.
+- Implemented Largest Remainder rounding to ensure individual shares add up to the exact expense amount.
+- Rejected amounts and percentages containing more than two decimal places.
+- Added strict calendar date validation, including leap-year handling.
+- Verified group membership before allowing expense operations.
+
+### API Endpoints
+
+| Method | Endpoint | Functionality |
+|---|---|---|
+| POST | `/api/groups/:id/expenses` | Create an expense |
+| GET | `/api/groups/:id/expenses` | View group expense history |
+| GET | `/api/expenses/:id` | Retrieve an expense |
+| PUT | `/api/expenses/:id` | Edit an expense |
+| DELETE | `/api/expenses/:id` | Delete an expense |
+
+---
+
+## Week 3 – Balance Calculation & Settle-Up System
+
+**Status: In Progress**
+
+The current development phase focuses on calculating individual balances and simplifying the settlement process between group members.
+
+### Planned and Ongoing Work
+
+1. Implement the balance calculation system to determine how much each member owes or is owed.
+2. Develop a greedy Settle-Up algorithm to reduce the number of transactions required.
+3. Implement the Record Settlement feature to track completed payments.
+4. Add functionality to undo recorded settlements where appropriate.
+5. Integrate balance and settlement information into the group interface.
+6. Improve validation and handling of settlement-related edge cases.
+7. Add tests for balance calculations and settlement operations.
+
+---
+
+## Week 4 – Testing, Deployment & Documentation
+
+**Status: Planned**
+
+- Test the application using realistic hostel and group expense scenarios.
+- Handle edge cases involving rounding, unequal splits, and settlements.
+- Fix bugs and improve application performance.
+- Deploy the application.
+- Complete project documentation.
+- Prepare a short project demonstration.
+
+---
+
+# Setup & Running Locally
+
+## 1. Database Setup
+
 Run `database/schema.sql` in your MySQL instance:
+
 ```sql
 SOURCE database/schema.sql;
 ```
 
-### 2. Backend Setup
+## 2. Backend Setup
+
 ```bash
 cd backend
-cp .env.example .env   # Update DB_USER, DB_PASSWORD, DB_NAME, JWT_SECRET
+cp .env.example .env
 npm install
-npm test               # Run unit & API tests
-npm run dev            # or: npm start
+npm test
+npm run dev
 ```
-Backend runs on `http://localhost:5000`.
 
-### 3. Frontend Setup
+Update the `.env` file with your database credentials and JWT secret.
+
+Backend runs on:
+
+```text
+http://localhost:5000
+```
+
+## 3. Frontend Setup
+
 ```bash
 cd frontend
-cp .env.example .env   # Defaults to VITE_API_URL=http://localhost:5000/api
+cp .env.example .env
+npm install
+npm start
+```
+
+Frontend runs on:
+
+```text
+http://localhost:3000
+```
 npm install
 npm start
 ```
